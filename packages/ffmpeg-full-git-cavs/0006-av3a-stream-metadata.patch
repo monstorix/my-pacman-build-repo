@@ -96,10 +96,10 @@ diff --git a/libavformat/demux.c b/libavformat/demux.c
  static int read_frame_internal(AVFormatContext *s, AVPacket *pkt)
  {
      FormatContextInternal *const fci = ff_fc_internal(s);
-@@ -1534,6 +1602,14 @@
+@@ -1643,6 +1643,14 @@
          AVStream *const st  = s->streams[pkt->stream_index];
          FFStream *const sti = ffstream(st);
-         int discard_padding = 0;
+         int discard_padding = end_trim_padding(st, pkt, st->codecpar->frame_size);
 +#if CONFIG_AV3A_PARSER
 +        /* 在解析器组装完整帧后读取，同时覆盖探测和正常取包路径。 */
 +        if (st->codecpar->codec_id == AV_CODEC_ID_AV3A &&
@@ -108,6 +108,6 @@ diff --git a/libavformat/demux.c b/libavformat/demux.c
 +            return ret;
 +        }
 +#endif
-         if (sti->first_discard_sample && pkt->pts != AV_NOPTS_VALUE) {
-             int64_t pts = pkt->pts - (is_relative(pkt->pts) ? RELATIVE_TS_BASE : 0);
-             int64_t sample = ts_to_samples(st, pts);
+         if (sti->seek_discard) {
+             const AVCodecParameters *par = st->codecpar;
+ 

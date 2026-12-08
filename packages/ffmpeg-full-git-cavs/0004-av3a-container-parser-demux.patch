@@ -1111,14 +1111,14 @@ diff --git a/libavformat/mov.c b/libavformat/mov.c
 index 5c4c33c..2884102 100644
 --- a/libavformat/mov.c
 +++ b/libavformat/mov.c
-@@ -52,6 +52,7 @@
+@@ -54,6 +54,7 @@
  #include "libavutil/timecode.h"
  #include "libavutil/uuid.h"
  #include "libavcodec/ac3tab.h"
 +#include "libavcodec/av3a.h"
+ #include "libavcodec/dca.h"
  #include "libavcodec/exif.h"
  #include "libavcodec/flac.h"
- #include "libavcodec/hevc/hevc.h"
 @@ -8828,6 +8829,125 @@ static int mov_read_dmlp(MOVContext *c, AVIOContext *pb, MOVAtom atom)
      return 0;
  }
