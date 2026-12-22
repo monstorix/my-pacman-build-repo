@@ -183,6 +183,7 @@ pkgbase = mpv-full-build-cavs-git
 	source = 0006-av3a-stream-metadata.patch
 	source = 0007-libdavs2-reset-reference-state-on-seek.patch
 	source = 0008-libcavs-propagate-output-picture-field-metadata.patch
+	source = 0009-libavutil-vulkan-handle-dropped-portability-subset-macro.patch
 	sha256sums = SKIP
 	sha256sums = SKIP
 	sha256sums = SKIP
@@ -198,5 +199,6 @@ pkgbase = mpv-full-build-cavs-git
 	sha256sums = 19142a8855351499b1c8b2102af969c8ba2aa20f5fffecd86db225209cb786c6
 	sha256sums = 129257d78e11c128c2ce589b40feabae42a18cb2283d865716c2c060568911b0
 	sha256sums = a6a2799f489de84092cf6af082fee7c5b521e7c8a76f75c80af3fd2a483c6b66
+	sha256sums = 19b571a5d6a180ece7ae84a4f301bce39578fdc7edb00f4fe2cdf573a19f091e
 
 pkgname = mpv-full-build-cavs-git
