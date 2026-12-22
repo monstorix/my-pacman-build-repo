@@ -32,37 +32,6 @@ index 47eded2..0ab53e6 100644
  extern const FFCodec ff_libvo_amrwbenc_encoder;
  extern const FFCodec ff_libvorbis_encoder;
  extern const FFCodec ff_libvorbis_decoder;
-diff --git a/libavcodec/codec_desc.c b/libavcodec/codec_desc.c
-index 81c095b..62f20c3 100644
---- a/libavcodec/codec_desc.c
-+++ b/libavcodec/codec_desc.c
-@@ -3558,6 +3558,14 @@ static const AVCodecDescriptor codec_descriptors[] = {
-         .props     = AV_CODEC_PROP_LOSSY,
-     },
- 
-+    {
-+        .id        = AV_CODEC_ID_DRA,
-+        .type      = AVMEDIA_TYPE_AUDIO,
-+        .name      = "dra",
-+        .long_name = NULL_IF_CONFIG_SMALL("dra audio decoder"),
-+        .props     = AV_CODEC_PROP_INTRA_ONLY | AV_CODEC_PROP_LOSSY,
-+    },
-+
-     /* subtitle codecs */
-     {
-         .id        = AV_CODEC_ID_DVD_SUBTITLE,
-diff --git a/libavcodec/codec_id.h b/libavcodec/codec_id.h
-index 668a068..498a8b6 100644
---- a/libavcodec/codec_id.h
-+++ b/libavcodec/codec_id.h
-@@ -559,6 +559,7 @@ enum AVCodecID {
-     AV_CODEC_ID_G728,
-     AV_CODEC_ID_AHX,
-     AV_CODEC_ID_APPLE_APAC,
-+    AV_CODEC_ID_DRA,
- 
-     /* subtitle codecs */
-     AV_CODEC_ID_FIRST_SUBTITLE = 0x17000,          ///< A dummy ID pointing at the start of subtitle codecs.
 diff --git a/libavcodec/dradec.c b/libavcodec/dradec.c
 new file mode 100644
 index 0000000..66d750d
@@ -33627,15 +33596,3 @@ index 0000000..082adfd
 +    .caps_internal  = FF_CODEC_CAP_INIT_CLEANUP,
 +    CODEC_SAMPLEFMTS(AV_SAMPLE_FMT_S16),
 +};
-diff --git a/libavformat/mpegts.c b/libavformat/mpegts.c
-index cde8f46..7bc3f45 100644
---- a/libavformat/mpegts.c
-+++ b/libavformat/mpegts.c
-@@ -909,6 +909,7 @@ static const StreamType REGD_types[] = {
-     { MKTAG('I', 'D', '3', ' '), AVMEDIA_TYPE_DATA,  AV_CODEC_ID_TIMED_ID3 },
-     { MKTAG('V', 'C', '-', '1'), AVMEDIA_TYPE_VIDEO, AV_CODEC_ID_VC1   },
-     { MKTAG('O', 'p', 'u', 's'), AVMEDIA_TYPE_AUDIO, AV_CODEC_ID_OPUS  },
-+    { MKTAG('D', 'R', 'A', '1'), AVMEDIA_TYPE_AUDIO, AV_CODEC_ID_DRA   },
-     { 0 },
- };
- 

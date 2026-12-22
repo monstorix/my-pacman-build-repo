@@ -900,11 +900,10 @@ diff --git a/libavformat/mpegts.c b/libavformat/mpegts.c
 index 398af4a..5ba5479 100644
 --- a/libavformat/mpegts.c
 +++ b/libavformat/mpegts.c
-@@ -910,6 +910,7 @@ static const StreamType REGD_types[] = {
+@@ -939,5 +939,6 @@ static const StreamType REGD_types[] = {
      { MKTAG('I', 'D', '3', ' '), AVMEDIA_TYPE_DATA,  AV_CODEC_ID_TIMED_ID3 },
      { MKTAG('V', 'C', '-', '1'), AVMEDIA_TYPE_VIDEO, AV_CODEC_ID_VC1   },
      { MKTAG('O', 'p', 'u', 's'), AVMEDIA_TYPE_AUDIO, AV_CODEC_ID_OPUS  },
 +    { MKTAG('a', 'v', '3', 'a'), AVMEDIA_TYPE_AUDIO, AV_CODEC_ID_AV3A  },
-     { MKTAG('D', 'R', 'A', '1'), AVMEDIA_TYPE_AUDIO, AV_CODEC_ID_DRA   },
      { 0 },
  };
